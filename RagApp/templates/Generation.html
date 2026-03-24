@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Text Generation - RAG System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="main_resize">
+            <div class="header">
+                <div class="logo">
+                    <h1><span>RAG</span> System</h1>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="menu_nav">
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'UploadDocument' %}">Upload Data</a></li>
+                        <li><a href="{% url 'Retrieval' %}">Document Retrieval</a></li>
+                        <li class="active"><a href="{% url 'Generation' %}">Text Generation</a></li>
+                        <li><a href="{% url 'LogoutAction' %}">Logout</a></li>
+                    </ul>
+                </div>
+
+                <div style="max-width: 800px; margin: 0 auto; padding: 20px 0;">
+                    <h2 style="text-align: center;">AI Text Generation</h2>
+                    <p style="text-align: center;">Ask questions based on your uploaded documents. Our RAG model will provide synthesized answers.</p>
+                    
+                    <form name="f1" method="post" action="{% url 'GenerationAction' %}">
+                        {% csrf_token %}
+                        <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                            <textarea name="t1" rows="3" placeholder="Enter your question here..." required></textarea>
+                            <input type="submit" value="Generate Answer" class="btn" style="align-self: center; padding: 12px 40px;">
+                        </div>
+                    </form>
+
+                    {% if data %}
+                    <div style="margin-top: 40px; padding: 30px; background: rgba(255,255,255,0.4); border-radius: 20px; border: 1px solid var(--border-glass);">
+                        {{ data|safe }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2026 RAG Document Retrieval System</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

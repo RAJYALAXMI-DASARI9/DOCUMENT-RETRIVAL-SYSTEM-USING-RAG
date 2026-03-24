@@ -1,0 +1,19 @@
+
+from transformers import pipeline
+
+def generate_story(prompt):
+    context = r"""The capital of india is delhi. and the capital of Japan is tokyo. Task decomposition is a random variable. An apple is a fruit.
+                Modi is the prime minister of india.
+            """
+    generator = pipeline('question-answering', model="distilbert/distilbert-base-uncased-distilled-squad")
+    story = generator(question=prompt, context=context)
+    return story
+
+
+print(generate_story("what is capital of india"))
+print(generate_story("what is apple"))
+print(generate_story("what is capital of Japan"))
+print(generate_story("who is modi"))
+
+
+

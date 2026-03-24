@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Contact Us - RAG System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="main_resize">
+            <div class="header">
+                <div class="logo">
+                    <h1><span>RAG</span> System</h1>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="menu_nav">
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'UserLogin' %}">User Login</a></li>
+                        <li><a href="{% url 'Register' %}">Registration</a></li>
+                        <li><a href="{% url 'Aboutus' %}">About Us</a></li>
+                        <li class="active"><a href="{% url 'Contactus' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div style="padding: 20px;">
+                    <h2>Get In Touch</h2>
+                    <p style="margin-bottom: 30px;">Have questions about our RAG implementation? Contact our research team below.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                        <form action="#">
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <input type="text" placeholder="Your Name" required>
+                                <input type="text" placeholder="Email Address" required>
+                                <textarea rows="5" placeholder="Your Message" required style="width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 12px;"></textarea>
+                                <input type="submit" value="Send Message" class="btn" style="width: fit-content; padding: 12px 40px;">
+                            </div>
+                        </form>
+                        
+                        <div style="padding: 30px; background: rgba(255,255,255,0.4); border-radius: 20px; border: 1px solid var(--border-glass);">
+                            <h3 style="margin-top: 0;">Our Lab</h3>
+                            <p style="color: var(--text-muted);">
+                                <b>Location:</b><br>
+                                Advanced AI Research Center<br>
+                                Tech Park Avenue, Suite 402<br><br>
+                                <b>Email:</b><br>
+                                support@ragsystem.ai<br><br>
+                                <b>Hours:</b><br>
+                                Mon-Fri: 9am - 6pm
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2026 RAG Document Retrieval System</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

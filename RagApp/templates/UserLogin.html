@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>User Login - RAG System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="main_resize">
+            <div class="header">
+                <div class="logo">
+                    <h1><span>RAG</span> System</h1>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="menu_nav">
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li class="active"><a href="{% url 'UserLogin' %}">User Login</a></li>
+                        <li><a href="{% url 'Register' %}">Registration</a></li>
+                        <li><a href="{% url 'Aboutus' %}">About Us</a></li>
+                        <li><a href="{% url 'Contactus' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div style="max-width: 400px; margin: 0 auto; padding: 20px 0;">
+                    <h2 style="text-align: center;">User Login</h2>
+                    
+                    {% if data %}
+                    <p style="color: #ef4444; font-weight: 600; text-align: center;">{{ data }}</p>
+                    {% endif %}
+
+                    <form name="f1" method="post" action="{% url 'UserLoginAction' %}">
+                        {% csrf_token %}
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div>
+                                <label style="font-weight: 500;">Username</label>
+                                <input type="text" name="t1" placeholder="Enter username" required>
+                            </div>
+                            <div>
+                                <label style="font-weight: 500;">Password</label>
+                                <input type="password" name="t2" placeholder="Enter password" required>
+                            </div>
+                            <input type="submit" value="Login" class="btn" style="width: 100%; margin-top: 10px;">
+                        </div>
+                    </form>
+                    <p style="margin-top: 20px; text-align: center;">Don't have an account? <a href="{% url 'Register' %}" style="color: var(--primary); font-weight: 600;">Register here</a></p>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2026 RAG Document Retrieval System</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

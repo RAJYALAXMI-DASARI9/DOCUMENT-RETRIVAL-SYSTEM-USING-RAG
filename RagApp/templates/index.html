@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RAG Document Retrieval System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="main_resize">
+            <div class="header">
+                <div class="logo">
+                    <h1><span>RAG</span> System</h1>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="menu_nav">
+                    <ul>
+                        <li class="active"><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'UserLogin' %}">User Login</a></li>
+                        <li><a href="{% url 'Register' %}">Registration</a></li>
+                        <li><a href="{% url 'Aboutus' %}">About Us</a></li>
+                        <li><a href="{% url 'Contactus' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="hbg">
+                    <div style="background: linear-gradient(rgba(99, 102, 241, 0.8), rgba(236, 72, 153, 0.8)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'); height: 300px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; text-align: center; margin-bottom: 30px;">
+                        <div>
+                            <h2 style="color: white; font-size: 36px; margin-bottom: 10px;">Retrieval-Augmented Generation</h2>
+                            <p style="font-size: 18px; opacity: 0.9;">Secure. Fast. Semantically Informed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="padding: 20px;">
+                    <h2>Welcome to the Next Generation of Search</h2>
+                    <p style="font-size: 16px; margin-top: 20px;">Our system combines advanced <b>Semantic Embedding</b> with <b>Generative AI</b> to provide precise answers from your own uploaded documents. No more keyword fishing—just natural language understanding.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                        <div style="background: rgba(255,255,255,0.4); padding: 20px; border-radius: 15px; border: 1px solid var(--border-glass);">
+                            <h3 style="color: var(--primary);">Vector Search</h3>
+                            <p>We use state-of-the-art transformer models to find the exact information you need, even if the words don't match exactly.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.4); padding: 20px; border-radius: 15px; border: 1px solid var(--border-glass);">
+                            <h3 style="color: #ec4899;">Contextual AI</h3>
+                            <p>Our AI synthesizes information from your documents to provide direct answers, attributed to their original source.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2026 RAG Document Retrieval System</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

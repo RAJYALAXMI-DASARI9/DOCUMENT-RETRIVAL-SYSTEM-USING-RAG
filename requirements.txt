@@ -1,0 +1,23 @@
+# Final Optimized Requirements for RAG Project
+# Recommendation: Use Python 3.11 or 3.12
+
+Django>=4.2.0
+django-extensions
+torch
+transformers
+datasets
+faiss-cpu
+numpy
+sentence-transformers
+sentencepiece
+boto3
+botocore
+PyMySQL
+asgiref
+sqlparse
+tqdm
+fsspec
+huggingface_hub
+Pillow
+scipy
+scikit-learn

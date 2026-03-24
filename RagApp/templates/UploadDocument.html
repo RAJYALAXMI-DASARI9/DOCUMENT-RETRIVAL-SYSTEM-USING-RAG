@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Upload Data - RAG System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="main_resize">
+            <div class="header">
+                <div class="logo">
+                    <h1><span>RAG</span> System</h1>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="menu_nav">
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li class="active"><a href="{% url 'UploadDocument' %}">Upload Data</a></li>
+                        <li><a href="{% url 'Retrieval' %}">Document Retrieval</a></li>
+                        <li><a href="{% url 'Generation' %}">Text Generation</a></li>
+                        <li><a href="{% url 'LogoutAction' %}">Logout</a></li>
+                    </ul>
+                </div>
+
+                <div style="max-width: 500px; margin: 0 auto; padding: 20px 0;">
+                    <h2 style="text-align: center;">Upload Document</h2>
+                    <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px;">Add new files to your document database for semantic search and AI generation.</p>
+                    
+                    {% if data %}
+                    <p style="background: rgba(16, 185, 129, 0.1); color: #059669; padding: 12px; border-radius: 10px; text-align: center; font-weight: 500; border: 1px solid rgba(16, 185, 129, 0.2);">{{ data }}</p>
+                    {% endif %}
+
+                    <form name="f1" method="post" action="{% url 'UploadDocumentAction' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div style="background: rgba(255,255,255,0.4); border: 2px dashed var(--border-glass); border-radius: 20px; padding: 40px; text-align: center;">
+                            <input type="file" name="t1" required style="margin-bottom: 20px; cursor: pointer;">
+                            <p style="font-size: 12px; color: var(--text-muted);">Accepted formats: .txt, .pdf, .docx, .html</p>
+                        </div>
+                        <input type="submit" value="Analyze & Upload" class="btn" style="width: 100%; margin-top: 20px; padding: 15px;">
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2026 RAG Document Retrieval System</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

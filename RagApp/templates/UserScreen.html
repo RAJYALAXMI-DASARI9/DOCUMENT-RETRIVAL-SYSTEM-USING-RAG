@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>User Dashboard - RAG System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="main_resize">
+            <div class="header">
+                <div class="logo">
+                    <h1><span>RAG</span> System</h1>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="menu_nav">
+                    <ul>
+                        <li class="active"><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'UploadDocument' %}">Upload Data</a></li>
+                        <li><a href="{% url 'Retrieval' %}">Document Retrieval</a></li>
+                        <li><a href="{% url 'Generation' %}">Text Generation</a></li>
+                        <li><a href="{% url 'LogoutAction' %}">Logout</a></li>
+                    </ul>
+                </div>
+
+                <div style="padding: 20px;">
+                    <h2>User Perspective</h2>
+                    <hr style="border: 0; border-top: 1px solid var(--border-glass); margin: 20px 0;">
+                    
+                    <div class="result-container" style="background: rgba(255,255,255,0.4); padding: 20px; border-radius: 15px; border: 1px solid var(--border-glass);">
+                        {% if data %}
+                            {{ data|safe }}
+                        {% else %}
+                            <p style="text-align: center; color: var(--text-muted);">Select an option from the menu above to get started.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2026 RAG Document Retrieval System</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
