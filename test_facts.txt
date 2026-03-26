@@ -1,0 +1,23 @@
+"The Neo-Tech Project was established in 2024 in Hyderabad. Its primary goal is to use Semantic Vector Search to analyze legal documents. The project lead is Dr. Aris, and they recently achieved a 95% accuracy rate in document retrieval."
+PROPRIETARY INFORMATION: RAG SYSTEM V2.0
+Created: March 2026 | Location: Hyderabad Innovation Hub
+SECTION 1: MISSION OVERVIEW
+The primary mission of the RAG (Retrieval-Augmented Generation) System is to bridge the gap between static document storage and intelligent knowledge retrieval. Unlike standard search engines that look for keywords, our system uses "Dense Vector Embeddings" to understand the meaning behind a user's question.
+SECTION 2: TECHNICAL SPECIFICATIONS
+The backend is powered by a Django 4.2 framework. For the AI logic, we use the 'all-MiniLM-L6-v2' SentenceTransformer for document indexing and semantic ranking. The text generation is handled by a fine-tuned GPT-2 model which synthesizes answers from retrieved chunks. Each document is split into 800-character segments to ensure the context remains relevant to the AI.
+SECTION 3: PROJECT TEAM
+- Project Lead: Dr. Rajesh Kumar (Senior AI Researcher)
+- Frontend Architect: Ms. Ananya Singh (Specialist in Glassmorphism UI)
+- Backend Developer: Mr. Vikram Rao (Python & Django Expert)
+SECTION 4: OPERATIONAL USAGE
+Users can upload files in .txt format via the 'Upload Data' module. Once indexed, the documents are stored in the static/files directory. For best results, queries should be phrased as full sentences, such as "What are the technical specs of this project?" rather than single words.
+ANNUAL RESEARCH SUMMARY: AI INNOVATION LAB
+Fiscal Year: 2025 | Security Level: Confidential
+[REVENUE & BUDGET]
+The lab operated on a budget of $15.5 Million for the 2025 cycle. $4.2 Million was spent on GPU clusters, while $2.1 Million was allocated for Research Salaries. We saw a 300% ROI from our patents in Healthcare AI.
+[KEY MILESTONE: PROJECT OCTAVE]
+In Q3 2025, we successfully deployed "Project Octave", a real-time speech translation model that supports 45 regional languages of India. This project was funded by a special grant from the Ministry of Technology. It uses a custom "Transformer-XL" architecture for long-term memory.
+[SECURITY PROTOCOLS]
+All data processing must comply with the ISO 27001 standard. The "UserLoginAction" in our Django middleware ensures that only authenticated researchers can access the document generation pipeline.
+[FUTURE ROADMAP 2027]
+By early 2027, the lab intends to move into "Multimodal RAG," which will allow users to upload images and videos alongside text documents for semantic analysis. Dr. Rajesh Kumar remains the visionary for this roadmap.
